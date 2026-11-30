@@ -1,11 +1,11 @@
 {
-    "name": "vitaly_app",
-    "short_name": "vitaly_app",
+    "name": "Vitaly ERP — Luxury Stone & Slab",
+    "short_name": "Vitaly ERP",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#090D16",
+    "theme_color": "#090D16",
+    "description": "Vitaly Group Enterprise Stone & Slab Inventory ERP System.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
