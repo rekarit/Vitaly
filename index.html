@@ -17,12 +17,13 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png?v=20261228114901"/>
-  <link rel="shortcut icon" type="image/png" href="favicon.png?v=20261228114901"/>
+  <link rel="icon" type="image/png" href="favicon.png?v=20261228152425"/>
+  <link rel="shortcut icon" type="image/png" href="favicon.png?v=20261228152425"/>
 
   <title>Vitaly ERP</title>
   <link rel="manifest" href="manifest.json">
   <script>
+    window.__VITALY_BUILD__ = '20261228152425';
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function(regs) {
         for (var i = 0; i < regs.length; i++) {
@@ -35,10 +36,44 @@
         for (var name of names) caches.delete(name);
       });
     }
+    (function() {
+      var currentBuild = window.__VITALY_BUILD__;
+      if (!currentBuild || currentBuild.indexOf('__') === 0) return;
+      function checkForUpdate() {
+        try {
+          var vUrl = new URL('version.json', document.baseURI).toString() + '?t=' + Date.now();
+          fetch(vUrl, { cache: 'no-store' })
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(data) {
+              if (!data || !data.version || data.version === currentBuild) return;
+              var reloadKey = 'vitaly_reloaded_to_' + data.version;
+              if (sessionStorage.getItem(reloadKey)) return;
+              sessionStorage.setItem(reloadKey, '1');
+              if ('caches' in window) {
+                caches.keys().then(function(names) {
+                  for (var n of names) caches.delete(n);
+                });
+              }
+              var next = new URL(window.location.href);
+              next.searchParams.set('_v', data.version);
+              window.location.replace(next.toString());
+            })
+            .catch(function() {});
+        } catch (e) {}
+      }
+      checkForUpdate();
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible') checkForUpdate();
+      });
+      window.addEventListener('pageshow', function(e) {
+        if (e.persisted) checkForUpdate();
+      });
+      setInterval(checkForUpdate, 60000);
+    })();
   </script>
 </head>
 <body>
-  <script src="flutter_bootstrap.js?v=20261228114901" async></script>
+  <script src="flutter_bootstrap.js?v=20261228152425" async></script>
 </body>
 </html>
 
